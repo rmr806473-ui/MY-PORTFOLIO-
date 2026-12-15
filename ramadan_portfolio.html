@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>بورتفوليو مهندس مساحة | رمضان محمد رمضان إبراهيم</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-primary: #0b1120;
+      --bg-secondary: #111827;
+      --bg-card: #1e293b;
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --accent-gold: #f59e0b;
+      --accent-blue: #38bdf8;
+      --border-color: rgba(148, 163, 184, 0.16);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    .en {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      direction: ltr;
+      display: inline-block;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(11, 17, 32, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-color);
+      padding: 0.9rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .brand-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent-gold), #d97706);
+      color: #0b1120;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+    }
+
+    .brand-text h1 {
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .brand-text span {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      display: block;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-link {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 0.45rem 0.85rem;
+      border-radius: 8px;
+      transition: 0.2s;
+    }
+
+    .nav-link:hover {
+      color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .btn {
+      border: none;
+      cursor: pointer;
+      font-family: 'Cairo', sans-serif;
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 0.55rem 1rem;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      transition: 0.2s;
+    }
+
+    .btn-primary {
+      background: var(--accent-gold);
+      color: #0b1120;
+    }
+
+    .btn-primary:hover {
+      background: #fbbf24;
+    }
+
+    .btn-outline {
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--accent-blue);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+
+    .btn-outline:hover {
+      background: rgba(56, 189, 248, 0.22);
+    }
+
+    .hero {
+      padding: 3.5rem 5% 2.5rem;
+      background: radial-gradient(circle at top right, rgba(245, 158, 11, 0.12), transparent 45%),
+                  radial-gradient(circle at bottom left, rgba(56, 189, 248, 0.1), transparent 45%);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .hero-inner {
+      max-width: 1150px;
+      margin: 0 auto;
+    }
+
+    .tag {
+      display: inline-block;
+      background: rgba(245, 158, 11, 0.14);
+      color: var(--accent-gold);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      padding: 0.3rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+
+    .hero h2 {
+      font-size: clamp(1.75rem, 3.5vw, 2.6rem);
+      font-weight: 800;
+      margin-bottom: 0.4rem;
+    }
+
+    .hero .en-name {
+      font-size: 1.05rem;
+      color: var(--accent-blue);
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+
+    .hero p {
+      color: var(--text-secondary);
+      max-width: 780px;
+      font-size: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .skills-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+    }
+
+    .chip {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      padding: 0.38rem 0.85rem;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      color: #e2e8f0;
+      font-weight: 600;
+    }
+
+    main {
+      max-width: 1150px;
+      margin: 0 auto;
+      padding: 3rem 5%;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      padding-bottom: 0.9rem;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .section-num {
+      background: var(--accent-gold);
+      color: #0b1120;
+      font-weight: 800;
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+    }
+
+    .section-title h3 {
+      font-size: 1.5rem;
+      font-weight: 800;
+    }
+
+    .section-sub {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+    }
+
+    .cert-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 4.5rem;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      overflow: hidden;
+      transition: transform 0.25s, border-color 0.25s;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(245, 158, 11, 0.45);
+    }
+
+    .card-img-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: #0f172a;
+      overflow: hidden;
+      cursor: zoom-in;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .card-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.35s;
+    }
+
+    .card:hover .card-img-wrap img {
+      transform: scale(1.03);
+    }
+
+    .img-placeholder {
+      padding: 1.2rem;
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .badge-overlay {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: rgba(11, 17, 32, 0.85);
+      color: var(--accent-gold);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      padding: 0.25rem 0.65rem;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .card-body {
+      padding: 1.2rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card-body h4 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+      color: var(--text-primary);
+    }
+
+    .card-body p {
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+      margin-bottom: 0.9rem;
+    }
+
+    .card-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      color: var(--accent-blue);
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .filter-bar {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-color);
+      padding: 0.4rem 0.9rem;
+      border-radius: 8px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--accent-blue);
+      color: #0b1120;
+      border-color: var(--accent-blue);
+    }
+
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .photo-card .card-img-wrap {
+      aspect-ratio: 3 / 4;
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: rgba(5, 8, 17, 0.94);
+      backdrop-filter: blur(8px);
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+
+    .modal.open {
+      display: flex;
+    }
+
+    .modal-content {
+      max-width: 920px;
+      width: 100%;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .modal-header {
+      padding: 0.9rem 1.2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .modal-close {
+      background: rgba(239, 68, 68, 0.15);
+      color: #f87171;
+      border: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      font-size: 1.2rem;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .modal-body {
+      padding: 1rem;
+      text-align: center;
+      max-height: 78vh;
+      overflow-y: auto;
+    }
+
+    .modal-body img {
+      max-width: 100%;
+      max-height: 68vh;
+      border-radius: 8px;
+      object-fit: contain;
+    }
+
+    .manager-list {
+      display: grid;
+      gap: 0.85rem;
+      text-align: right;
+    }
+
+    .manager-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      background: var(--bg-card);
+      padding: 0.75rem 1rem;
+      border-radius: 10px;
+      border: 1px solid var(--border-color);
+      flex-wrap: wrap;
+    }
+
+    .manager-item input[type="file"] {
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 5%;
+      border-top: 1px solid var(--border-color);
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+      margin-top: 3rem;
+    }
+
+    @media print {
+      header, .filter-bar, .nav-actions, .modal {
+        display: none !important;
+      }
+      body {
+        background: #ffffff;
+        color: #0f172a;
+      }
+      .card {
+        break-inside: avoid;
+        border: 1px solid #cbd5e1;
+        background: #ffffff;
+      }
+      .card-body h4 {
+        color: #0f172a;
+      }
+      .card-body p, .section-sub, .hero p {
+        color: #334155;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <div class="brand-badge">RM</div>
+      <div class="brand-text">
+        <h1>رمضان محمد رمضان إبراهيم</h1>
+        <span>مهندس مساحة | Land Surveyor</span>
+      </div>
+    </div>
+
+    <div class="nav-actions">
+      <a href="#certificates" class="nav-link">1. الشهادات</a>
+      <a href="#field-gallery" class="nav-link">2. الصور الميدانية</a>
+      <button class="btn btn-outline" onclick="openManager()">🖼️ إرفاق الصور</button>
+      <button class="btn btn-primary" onclick="window.print()">📄 حفظ PDF</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <span class="tag">ملف الأعمال والشهادات المهنية • Portfolio</span>
+      <h2>رمضان محمد رمضان إبراهيم</h2>
+      <div class="en en-name">Ramadan Mohamed Ramadan Ebrahim — Site Land Surveyor</div>
+      <p>
+        مهندس مساحة متخصص في أعمال الرفع والتوقيع المساحي والميزانيات الشبكية بمواقع الإنشاءات الكبرى ومشاريع البنية التحتية (مشروع مترو الإسكندرية الإقليمي - أوراسكوم للإنشاءات)، مع إتقان العمل على أجهزة الرصد المساحي المتطورة وبرامج التصميم الهندسي ونظم المعلومات الجغرافية.
+      </p>
+      <div class="skills-chips">
+        <span class="chip en">Leica TS06 / TS16 Total Station</span>
+        <span class="chip en">Sokkia SDL1X Digital Level</span>
+        <span class="chip en">AutoCAD & Civil 3D</span>
+        <span class="chip en">ArcGIS</span>
+        <span class="chip">توقيع الخوازيق والمحاور</span>
+        <span class="chip">السلامة والصحة المهنية HSE</span>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <section id="certificates">
+      <div class="section-header">
+        <div>
+          <div class="section-title">
+            <span class="section-num">1</span>
+            <h3>الشهادات والاعتمادات المهنية</h3>
+          </div>
+          <p class="section-sub">الشهادات الهندسية والتقديرات المهنية والأكاديمية مرتبة حسب الأهمية</p>
+        </div>
+      </div>
+
+      <div class="cert-grid" id="certGrid"></div>
+    </section>
+
+    <section id="field-gallery">
+      <div class="section-header">
+        <div>
+          <div class="section-title">
+            <span class="section-num">2</span>
+            <h3>معرض الصور الميدانية ومواقع العمل</h3>
+          </div>
+          <p class="section-sub">توثيق الأعمال المساحية الميدانية وأجهزة الرصد بمواقع أوراسكوم للإنشاءات</p>
+        </div>
+
+        <div class="filter-bar">
+          <button class="filter-btn active" onclick="filterPhotos('all', this)">الكل (5)</button>
+          <button class="filter-btn" onclick="filterPhotos('instruments', this)">أجهزة الرصد المساحي</button>
+          <button class="filter-btn" onclick="filterPhotos('site', this)">مواقع الإنشاءات والمترو</button>
+        </div>
+      </div>
+
+      <div class="photo-grid" id="photoGrid"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 رمضان محمد رمضان إبراهيم — ملف الأعمال المهني (Surveying Portfolio)</p>
+  </footer>
+
+  <div class="modal" id="lightboxModal" onclick="closeModal('lightboxModal')">
+    <div class="modal-content" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <h4 id="lightboxTitle">معاينة</h4>
+        <button class="modal-close" onclick="closeModal('lightboxModal')">×</button>
+      </div>
+      <div class="modal-body">
+        <img id="lightboxImg" src="" alt="" />
+        <p id="lightboxDesc" style="margin-top:0.8rem; color:var(--text-secondary); font-size:0.9rem;"></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="managerModal" onclick="closeModal('managerModal')">
+    <div class="modal-content" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <h4>إرفاق صور الشهادات والصور الميدانية من جهازك</h4>
+        <button class="modal-close" onclick="closeModal('managerModal')">×</button>
+      </div>
+      <div class="modal-body">
+        <p style="color:var(--text-secondary); font-size:0.85rem; margin-bottom:1rem; text-align:right;">
+          اختر كل صورة من جهازك ليتم دمجها وحفظها داخل الصفحة مباشرة:
+        </p>
+        <div class="manager-list" id="managerList"></div>
+        <div style="margin-top:1.2rem; display:flex; gap:0.7rem; justify-content:flex-end;">
+          <button class="btn btn-outline" onclick="exportStandaloneHTML()">💾 تحميل نسخة مدمجة بالصور (HTML)</button>
+          <button class="btn btn-primary" onclick="closeModal('managerModal')">تم</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const defaultData = {
+      certificates: [
+        {
+          id: 'cert-orascom',
+          title: 'شهادة تقدير للتميز في السلامة والصحة المهنية (HSE)',
+          issuer: 'أوراسكوم للإنشاءات — مشروع مترو الإسكندرية الإقليمي',
+          date: 'مايو 2026',
+          badge: 'تقدير ميداني',
+          desc: 'تقديراً للأداء المتميز في السلامة والصحة المهنية والإسهام الفعّال كمهندس مساحة بالمشروع.',
+          img: 'orascom_hse.jpg'
+        },
+        {
+          id: 'cert-autocad',
+          title: 'شهادة إتمام برنامج AutoCAD & Civil 3D',
+          issuer: 'Surveying Services Office',
+          date: 'مايو 2025',
+          badge: 'تصميم هندسي',
+          desc: 'التصميم الهندسي بمساعدة الحاسوب ونمذجة البنية التحتية وإدارة النقاط المساحية.',
+          img: 'autocad_civil3d.png'
+        },
+        {
+          id: 'cert-arcgis',
+          title: 'شهادة تدريب نظم المعلومات الجغرافية ArcGIS',
+          issuer: 'مكتب سيرفينج سيرفس للتدريب والأعمال المساحية',
+          date: 'أغسطس 2019',
+          badge: 'GIS',
+          desc: 'إتمام التدريب العملي على برامج نظم المعلومات الجغرافية والخرائط الرقمية.',
+          img: 'arcgis.jpg'
+        },
+        {
+          id: 'cert-icdl',
+          title: 'شهادة الرخصة الدولية لقيادة الحاسب (ICDL V6)',
+          issuer: 'الأكاديمية العربية (Arabian Academy)',
+          date: 'مارس 2022',
+          badge: 'تقدير +A',
+          desc: 'اجتياز البرنامج التدريبي (30 ساعة) بنسبة حضور واختبار 100% بتقدير امتياز +A.',
+          img: 'icdl.jpg'
+        },
+        {
+          id: 'cert-alex-uni',
+          title: 'شهادة شكر وتقدير — مهارات القيادة الإدارية وإدارة الوقت والأزمات',
+          issuer: 'جامعة الإسكندرية — كلية التربية (إدارة رعاية الشباب)',
+          date: '10 أغسطس 2023',
+          badge: 'تطوير إداري',
+          desc: 'ندوة مهارات القيادة الإدارية وإدارة الوقت والأزمات والتعامل مع الرؤساء والمرؤوسين.',
+          img: 'alex_uni.jpg'
+        }
+      ],
+      photos: [
+        {
+          id: 'photo-1',
+          title: 'رصد وتوقيع مساحي بجهاز Leica Total Station',
+          location: 'موقع أوراسكوم للإنشاءات — منطقة التسليح والأساسات',
+          category: 'instruments',
+          tag: 'Leica Total Station',
+          desc: 'أعمال التوقيع المساحي وضبط المحاور الميدانية باستخدام جهاز التوتال ستيشن.',
+          img: 'site_1.jpg'
+        },
+        {
+          id: 'photo-2',
+          title: 'أعمال الميزانية الشبكية بجهاز Sokkia Digital Level',
+          location: 'مشروع تطوير البنية التحتية — الإسكندرية',
+          category: 'instruments',
+          tag: 'Sokkia Level',
+          desc: 'تحديد المناسيب بدقة عالية على مسار المشروع باستخدام الميزان الرقمي.',
+          img: 'site_2.jpg'
+        },
+        {
+          id: 'photo-3',
+          title: 'متابعة الأعمال الميدانية بجهاز Leica TS16 / TS06',
+          location: 'موقع الإنشاءات الخرسانية — أوراسكوم للإنشاءات',
+          category: 'instruments',
+          tag: 'أعمال الرفع والتوقيع',
+          desc: 'تنفيذ أعمال الرفع المساحي والتأكد من مطابقة المنشآت الخرسانية للمخططات.',
+          img: 'site_3.jpg'
+        },
+        {
+          id: 'photo-4',
+          title: 'الإشراف الميداني على تنفيذ الكباري والكمرات الخرسانية',
+          location: 'مشروع مترو الإسكندرية الإقليمي — أوراسكوم للإنشاءات',
+          category: 'site',
+          tag: 'مترو الإسكندرية',
+          desc: 'متابعة مناسيب الأعمدة والكمرات العلوية لمسار المترو في الموقع.',
+          img: 'site_4.jpg'
+        },
+        {
+          id: 'photo-5',
+          title: 'متابعة ميدانية لأعمال الموقع والتنفيذ',
+          location: 'مواقع مشروعات البنية التحتية — الإسكندرية',
+          category: 'site',
+          tag: 'إشراف ميداني',
+          desc: 'التواجد الميداني لمتابعة سير الأعمال المساحية والالتزام بمعايير السلامة.',
+          img: 'site_5.jpg'
+        }
+      ]
+    };
+
+    let portfolioData = JSON.parse(localStorage.getItem('ramadan_portfolio_v1')) || defaultData;
+
+    function renderCertificates() {
+      const grid = document.getElementById('certGrid');
+      grid.innerHTML = portfolioData.certificates.map(cert => `
+        <article class="card">
+          <div class="card-img-wrap" onclick="openLightbox('${cert.title}', '${cert.desc}', '${cert.img}')">
+            <span class="badge-overlay">${cert.badge}</span>
+            <img src="${cert.img}" alt="${cert.title}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div class="img-placeholder" style="display:none;">
+              <span>📜</span>
+              <span>اضغط على "إرفاق الصور" بالأعلى لربط صورة الشهادة</span>
+            </div>
+          </div>
+          <div class="card-body">
+            <div>
+              <h4>${cert.title}</h4>
+              <p>${cert.desc}</p>
+            </div>
+            <div class="card-meta">
+              <span>${cert.issuer}</span>
+              <span>${cert.date}</span>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function renderPhotos(filter = 'all') {
+      const grid = document.getElementById('photoGrid');
+      const filtered = filter === 'all'
+        ? portfolioData.photos
+        : portfolioData.photos.filter(p => p.category === filter);
+
+      grid.innerHTML = filtered.map(photo => `
+        <article class="card photo-card">
+          <div class="card-img-wrap" onclick="openLightbox('${photo.title}', '${photo.desc}', '${photo.img}')">
+            <span class="badge-overlay">${photo.tag}</span>
+            <img src="${photo.img}" alt="${photo.title}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div class="img-placeholder" style="display:none;">
+              <span>📸</span>
+              <span>اضغط على "إرفاق الصور" بالأعلى لربط الصورة الميدانية</span>
+            </div>
+          </div>
+          <div class="card-body">
+            <div>
+              <h4>${photo.title}</h4>
+              <p>${photo.desc}</p>
+            </div>
+            <div class="card-meta">
+              <span>📍 ${photo.location}</span>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function filterPhotos(category, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderPhotos(category);
+    }
+
+    function openLightbox(title, desc, imgSrc) {
+      document.getElementById('lightboxTitle').textContent = title;
+      document.getElementById('lightboxDesc').textContent = desc;
+      document.getElementById('lightboxImg').src = imgSrc;
+      document.getElementById('lightboxModal').classList.add('open');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    function openManager() {
+      const list = document.getElementById('managerList');
+      const allItems = [
+        ...portfolioData.certificates.map((c, idx) => ({ type: 'certificates', idx, label: `شهادة: ${c.title}` })),
+        ...portfolioData.photos.map((p, idx) => ({ type: 'photos', idx, label: `صورة: ${p.title}` }))
+      ];
+
+      list.innerHTML = allItems.map(item => `
+        <div class="manager-item">
+          <span style="font-size:0.85rem; font-weight:600;">${item.label}</span>
+          <input type="file" accept="image/*" onchange="handleFileUpload(event, '${item.type}', ${item.idx})" />
+        </div>
+      `).join('');
+
+      document.getElementById('managerModal').classList.add('open');
+    }
+
+    function handleFileUpload(event, type, index) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        portfolioData[type][index].img = e.target.result;
+        try {
+          localStorage.setItem('ramadan_portfolio_v1', JSON.stringify(portfolioData));
+        } catch (err) {
+          console.warn('Storage full, kept in current session.');
+        }
+        renderCertificates();
+        renderPhotos();
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function exportStandaloneHTML() {
+      const docClone = document.documentElement.cloneNode(true);
+      const scriptTag = docClone.querySelector('script');
+      const updatedScript = scriptTag.textContent.replace(
+        /const defaultData = \{[\s\S]*?\n    \};/,
+        `const defaultData = ${JSON.stringify(portfolioData, null, 2)};`
+      );
+      scriptTag.textContent = updatedScript;
+      const blob = new Blob(['<!DOCTYPE html>\n' + docClone.outerHTML], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'index.html';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    renderCertificates();
+    renderPhotos();
+  </script>
+</body>
+</html>
